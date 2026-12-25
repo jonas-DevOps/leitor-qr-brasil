@@ -1,0 +1,30 @@
+{
+  "name": "leitor-qr-brasil",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leitor web de QR Code, código de barras e NFC-e brasileira com integração opcional ao NuPrecin.",
+  "type": "module",
+  "engines": { "node": "^22.12.0 || >=24.0.0" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./browser": { "types": "./dist/browser.d.ts", "import": "./dist/browser.js" },
+    "./nuprecin": { "types": "./dist/nuprecin.d.ts", "import": "./dist/nuprecin.js" }
+  },
+  "files": ["dist", "README.md", "docs"],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib && npm run build:demo",
+    "build:lib": "tsc -p tsconfig.build.json",
+    "build:demo": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:lib && node --test tests/*.test.mjs",
+    "preview": "vite preview",
+    "samples": "node scripts/generate-samples.mjs"
+  },
+  "dependencies": { "@zxing/browser": "^0.2.0" },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "typescript": "~5.9.3",
+    "vite": "^8.2.0"
+  }
+}
