@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1e1b">
+  <title>Leitor QR Brasil</title>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 12h10"/>
+      </svg>
+      <span>Leitor QR Brasil</span>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Leia QR Codes e<br class="split"> códigos de barras</h1>
+      <p>Use a câmera, envie uma imagem ou digite o código. A leitura acontece no navegador.</p>
+    </section>
+    <div class="layout">
+      <section class="panel capture" aria-labelledby="capture-title">
+        <h2 id="capture-title">Leitura</h2>
+        <div class="viewfinder">
+          <video id="video" playsinline muted aria-label="Prévia da câmera"></video>
+          <div class="view-placeholder" id="video-placeholder" aria-hidden="true">
+            <svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 2H4a2 2 0 0 0-2 2v4m14-6h4a2 2 0 0 1 2 2v4M2 16v4a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2v-4M5 12h14"/>
+            </svg>
+          </div>
+        </div>
+        <p id="camera-status" class="hint" role="status">Aponte a câmera para um código ou escolha uma imagem.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="camera-button">Abrir câmera</button>
+          <button type="button" id="torch-button" hidden aria-pressed="false">Lanterna</button>
+          <label class="file-button">
+            Enviar imagem
+            <input id="file" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Enviar imagem PNG, JPEG ou WebP">
+          </label>
+        </div>
+        <form id="manual">
+          <label for="code">Entrada manual</label>
+          <div class="manual-row">
+            <input id="code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="4096" placeholder="Cole o conteúdo ou digite o código" required>
+            <button type="submit">Ler código</button>
+          </div>
+        </form>
+      </section>
+      <div class="side">
+        <section class="panel result" aria-labelledby="result-title">
+          <h2 id="result-title">Resultado</h2>
+          <p id="result-message" role="status">O conteúdo lido aparece aqui.</p>
+          <dl id="receipt-meta" hidden>
+            <div><dt>UF</dt><dd id="receipt-uf"></dd></div>
+            <div><dt>Versão</dt><dd id="receipt-version"></dd></div>
+            <div><dt>Emissão</dt><dd id="receipt-emission"></dd></div>
+          </dl>
+          <p id="value" class="decoded" hidden></p>
+          <button type="button" id="consult-button" hidden>Consultar cupom fictício</button>
+          <div id="preview" class="preview" hidden>
+            <p id="preview-name"></p>
+            <ul id="preview-items"></ul>
+            <button type="button" class="primary" id="confirm-button">Confirmar simulação</button>
+          </div>
+          <p id="flow-status" class="hint" role="status" hidden></p>
+        </section>
+        <section class="panel samples" aria-labelledby="samples-title">
+          <h2 id="samples-title">Exemplos para testar</h2>
+          <p class="hint">Aponte outro dispositivo para um exemplo ou carregue o código aqui.</p>
+          <div class="sample-grid">
+            <div>
+              <img src="/qr-exemplo.png" alt="QR Code de exemplo com texto" width="116" height="116">
+              <button type="button" id="sample-text">Ler QR de texto</button>
+            </div>
+            <div>
+              <img src="/nfce-sintetica-go.png" alt="QR Code de uma NFC-e fictícia de Goiás" width="116" height="116">
+              <button type="button" id="sample-fiscal">Ler NFC-e fictícia</button>
+            </div>
+          </div>
+          <button type="button" class="text-button" id="sample-barcode">Testar número de código de barras</button>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>
